@@ -118,9 +118,15 @@
     return (value / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
-  function isoToday() {
-    const now = new Date();
+  function isoToday(now = new Date()) {
     return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  }
+
+  function updatePeriod() {
+    outputTime = new Date();
+    const earliest = rows.reduce((date, row) => row.date && (!date || row.date < date) ? row.date : date, '');
+    byId('sFrom').value = earliest || isoToday(outputTime);
+    byId('sTo').value = isoToday(outputTime);
   }
 
   function longDate(value) {
@@ -337,6 +343,7 @@
   }
 
   function updatePreview() {
+    updatePeriod();
     const data = calculate();
     byId('sCounts').textContent = `${rows.length} حركات · ${data.debitCount} مدين · ${data.creditCount} دائن`;
     const pageRowCount = rowsPerPage();
@@ -414,7 +421,7 @@
   }
 
   function validate() {
-    byId('sTo').setCustomValidity(byId('sFrom').value && byId('sTo').value < byId('sFrom').value ? 'يجب أن يكون «إلى تاريخ» مساويًا أو لاحقًا لـ «من تاريخ».' : '');
+    updatePeriod();
     validateAgeLimits();
     const invalid = byId('statementForm').querySelector(':invalid');
     if (invalid) {
@@ -448,7 +455,6 @@
 
   async function snapshot() {
     await document.fonts.ready;
-    outputTime = new Date();
     updatePreview();
     const pages = [...byId('sPreview').querySelectorAll('svg[role="img"]')].map(svg => svg.cloneNode(true));
     const [regular, bold, latin] = await Promise.all([
@@ -536,7 +542,6 @@
   byId('statementForm').addEventListener('submit', event => event.preventDefault());
   byId('statementForm').addEventListener('input', event => {
     if (event.target.closest('#sRowsEditor') || event.target.type === 'file') return;
-    if (event.target.id === 'sFrom' || event.target.id === 'sTo') byId('sTo').setCustomValidity('');
     if (AGE_FIELDS.includes(event.target.id)) validateAgeLimits();
     if (event.target.id.startsWith('sCol')) updateEditorLabels();
     updatePreview();
@@ -551,13 +556,9 @@
     byId('statementForm').reset();
     rows = [];
     byId('sCustomer').value = '';
-    byId('sFrom').value = isoToday();
-    byId('sTo').value = isoToday();
-    byId('sTo').setCustomValidity('');
     byId('sMessage').textContent = '';
     validateAgeLimits();
     lastValidAgeLimits = [30, 60, 90, 120];
-    outputTime = new Date();
     renderEditors();
     updatePreview();
   });
@@ -592,7 +593,6 @@
     byId('sMessage').textContent = '';
     try {
       await document.fonts.ready;
-      outputTime = new Date();
       updatePreview();
       window.print();
     } catch (error) {
@@ -603,7 +603,6 @@
     }
   });
   window.addEventListener('beforeprint', () => {
-    outputTime = new Date();
     updatePreview();
   });
   renderEditors();

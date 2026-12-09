@@ -35,15 +35,16 @@
           <legend>بيانات كشف الحساب</legend>
           <label>عنوان الكشف<input id="sTitle" value="كشف حساب مورد"></label>
           <label>صفة الطرف (عميل / مورد)<input id="sLabelParty" value="العميل"></label>
-          <label>اسم الطرف<input id="sCustomer" value="شركة مظلة الدواء"></label>
+          <label>اسم الطرف<input id="sCustomer" value="شركة مظلة الدواء للأدوية"></label>
           <div class="field-grid">
             <label>العملة بالعربية<input id="sCurrency" value="ريال سعودي"></label>
             <label>العملة بالإنجليزية<input id="sCurrencyEn" dir="ltr" value="Saudi Riyals"></label>
           </div>
           <div class="field-grid">
-            <label>من تاريخ<input id="sFrom" type="date" value="2026-01-01" required></label>
-            <label>إلى تاريخ<input id="sTo" type="date" value="2026-11-30" required></label>
+            <label>من تاريخ<input id="sFrom" type="date" readonly></label>
+            <label>إلى تاريخ<input id="sTo" type="date" readonly></label>
           </div>
+          <p class="field-hint">تبدأ الفترة تلقائيًا من أقدم تاريخ فاتورة أو مستند في الحركات، وتنتهي بتاريخ الطباعة أو تنزيل PDF. عند عدم وجود تاريخ حركة، تبدأ الفترة بتاريخ الطباعة نفسه.</p>
           <label>الرصيد الافتتاحي<input id="sOpening" type="number" step="0.01" value="0"></label>
           <p class="field-hint">الرصيد = الرصيد الافتتاحي + الدائن − المدين. يُحسب عمر الرصيد حتى «إلى تاريخ» بحسب تاريخ الاستحقاق، أو تاريخ الحركة عند تركه فارغًا.</p>
         </fieldset>
