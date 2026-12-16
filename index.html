@@ -37,6 +37,7 @@
         <div class="template-chip"><span>ملف القالب</span><b>invoice-template.svg</b></div>
         <fieldset>
           <legend>بيانات العميل والفاتورة</legend>
+          <label>عنوان الفاتورة<input id="fInvoiceTitle" value="فاتورة ضريبية"></label>
           <label>العميل<input id="fCustomer" value=""></label>
           <label>رقم التسجيل الضريبي للعميل<input id="fCustomerVat" value="311166413900003" inputmode="numeric"></label>
           <div class="field-grid">
@@ -57,6 +58,7 @@
         <div class="template-chip"><span>ملف القالب</span><b>receipt-template.svg</b></div>
         <fieldset>
           <legend>بيانات سند القبض</legend>
+          <label>عنوان سند القبض<input id="rTitle" value="سند قبض"></label>
           <div class="field-grid">
             <label>تاريخ الاستلام<input id="rDate" type="date" value=""></label>
             <label>المبلغ المستلم<input id="rAmount" type="number" min="0" step="0.01" value=""></label>
@@ -79,6 +81,10 @@
         <section id="invoicePaper" class="paper invoice print-active" aria-label="معاينة الفاتورة الضريبية">
           <img class="template" src="assets/invoice-template.svg" alt="">
           <svg class="document-overlay" viewBox="0 0 595.92 841.92" aria-hidden="true">
+            <g id="patchInvoiceTitle" class="patch">
+              <rect x="300" y="91" width="126" height="31"/>
+              <text id="vInvoiceTitle" class="pdf-ar" x="424" y="112.60417" font-size="20.386574" font-weight="700" text-anchor="start" direction="rtl" lang="ar"></text>
+            </g>
             <g id="patchInvoiceCompanyLeft" class="patch">
               <rect x="27" y="28" width="170" height="20"/>
               <text id="invoiceCompanyLeft" class="company-name" x="193.5" y="43.75" direction="rtl" lang="ar">شركة فودز للمواد الغذائية</text>
@@ -151,6 +157,10 @@
         <section id="receiptPaper" class="paper receipt" aria-label="معاينة سند القبض">
           <img class="template" src="assets/receipt-template.svg" alt="">
           <svg class="document-overlay receipt-overlay" viewBox="0 0 595.92 420" aria-hidden="true">
+            <g id="patchReceiptTitle" class="patch receipt-patch">
+              <rect x="325" y="80.5" width="80" height="25"/>
+              <text id="vrTitle" class="receipt-ar" x="403" y="97.5" font-size="18" font-weight="700" fill="#354058" text-anchor="start" direction="rtl" lang="ar"></text>
+            </g>
             <g id="patchReceiptCompanyLeft" class="patch receipt-patch">
               <rect x="27" y="29" width="155" height="20"/>
               <text id="receiptCompanyLeft" class="company-name receipt-company-name" x="177.5" y="44.5" direction="rtl" lang="ar">شركة فودز للمواد الغذائية</text>
