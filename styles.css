@@ -20,6 +20,7 @@ button:focus-visible,input:focus-visible{outline:3px solid rgba(79,70,229,.28);o
 fieldset{min-width:0;margin:0 0 12px;padding:12px;border:1px solid #e4e7ec;border-radius:10px}legend{padding:0 5px;color:#344054;font-size:13px;font-weight:800}
 label{display:grid;gap:5px;margin-bottom:9px;color:#475467;font-size:12px;font-weight:700}label:last-child{margin-bottom:0}
 input{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;color:#101828;font-size:16px;direction:rtl}input[type="number"],input[type="date"],input[inputmode="numeric"]{direction:ltr;text-align:left}input:focus{border-color:#667eea}
+input[lang="en"]{direction:ltr;text-align:left}
 .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .item-editor{position:relative;margin-bottom:9px;padding:10px;border:1px dashed #c7d0dc;border-radius:8px;background:#fcfcfd}.item-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:12px;font-weight:800}.remove-item{min-height:30px;padding:3px 8px;border:0;border-radius:6px;background:#fee4e2;color:#b42318;cursor:pointer}.add-item{width:100%;border:1px dashed #98a2b3;border-radius:7px;background:#f9fafb;color:#344054;font-weight:800;cursor:pointer}
 .add-item:disabled{cursor:not-allowed;opacity:.55}

@@ -16,11 +16,11 @@ const DOCUMENT_SEQUENCES = {
 
 const defaults = {
   invoice: {
-    title: 'فاتورة ضريبية',
+    title: 'فاتورة ضريبية', titleEn: 'Tax Invoice',
     customer: '', customerVat: '311166413900003', number: '', date: '', dueDate: '', items: []
   },
   receipt: {
-    title: 'سند قبض',
+    title: 'سند قبض', titleEn: 'Receipt Voucher',
     date: '', amount: '', serial: '', from: '', through: 'الخزنة 100'
   },
   company: {
@@ -463,6 +463,9 @@ function updateInvoice() {
   const title = $('fInvoiceTitle').value.trim();
   setPatch('patchInvoiceTitle', title !== defaults.invoice.title);
   setFittedSvgText('vInvoiceTitle', title, 124, 20.386574, 8);
+  const titleEn = $('fInvoiceTitleEn').value.trim();
+  setPatch('patchInvoiceTitleEn', titleEn !== defaults.invoice.titleEn);
+  setFittedSvgText('vInvoiceTitleEn', titleEn, 114, 20.386574, 8);
   const values = {
     companyVat: $('fCompanyVat').value.trim(),
     customer: $('fCustomer').value, customerVat: $('fCustomerVat').value.trim(),
@@ -516,6 +519,9 @@ function updateReceipt() {
   const title = $('rTitle').value.trim();
   setPatch('patchReceiptTitle', title !== defaults.receipt.title);
   setFittedSvgText('vrTitle', title, 78, 18, 8);
+  const titleEn = $('rTitleEn').value.trim();
+  setPatch('patchReceiptTitleEn', titleEn !== defaults.receipt.titleEn);
+  setFittedSvgText('vrTitleEn', titleEn, 129, 18, 8);
   const values = {
     date: $('rDate').value, amount: number($('rAmount').value), serial: $('rSerial').value,
     from: $('rFrom').value, through: $('rThrough').value,
@@ -558,6 +564,7 @@ function reset() {
   $('fCompanyName').value = defaults.company.name;
   $('fCompanyVat').value = defaults.company.vat;
   $('fInvoiceTitle').value = defaults.invoice.title;
+  $('fInvoiceTitleEn').value = defaults.invoice.titleEn;
   $('fCustomer').value = defaults.invoice.customer;
   $('fCustomerVat').value = defaults.invoice.customerVat;
   $('fInvoiceNo').value = sequenceIdentifier('invoice');
@@ -568,6 +575,7 @@ function reset() {
   $('fDueDate').value = localDateValue();
   items = structuredClone(defaults.invoice.items);
   $('rTitle').value = defaults.receipt.title;
+  $('rTitleEn').value = defaults.receipt.titleEn;
   $('rDate').value = localDateValue();
   $('rAmount').value = defaults.receipt.amount;
   $('rSerial').value = sequenceIdentifier('receipt');
@@ -782,7 +790,7 @@ $('addItem').addEventListener('click', () => {
   renderEditors();
   updateInvoice();
 });
-['fInvoiceTitle', 'fCompanyVat', 'fCustomer', 'fCustomerVat', 'fInvoiceNo'].forEach(id => $(id).addEventListener('input', updateInvoice));
+['fInvoiceTitle', 'fInvoiceTitleEn', 'fCompanyVat', 'fCustomer', 'fCustomerVat', 'fInvoiceNo'].forEach(id => $(id).addEventListener('input', updateInvoice));
 $('fCompanyName').addEventListener('input', () => {
   syncAutomaticCompanyLogo();
   updateInvoice();
@@ -810,7 +818,7 @@ $('removeCompanyLogo').addEventListener('click', () => {
     updateReceipt();
   });
 });
-['rTitle', 'rAmount', 'rSerial', 'rFrom', 'rThrough'].forEach(id => $(id).addEventListener('input', updateReceipt));
+['rTitle', 'rTitleEn', 'rAmount', 'rSerial', 'rFrom', 'rThrough'].forEach(id => $(id).addEventListener('input', updateReceipt));
 $('resetBtn').addEventListener('click', reset);
 $('downloadPdf').addEventListener('click', downloadCurrentPdf);
 $('printBtn').addEventListener('click', async () => {
@@ -845,7 +853,9 @@ window.addEventListener('storage', event => {
 
 renderEditors();
 $('fInvoiceTitle').value = defaults.invoice.title;
+$('fInvoiceTitleEn').value = defaults.invoice.titleEn;
 $('rTitle').value = defaults.receipt.title;
+$('rTitleEn').value = defaults.receipt.titleEn;
 $('fCompanyVat').value = defaults.company.vat;
 $('fCustomerVat').value = defaults.invoice.customerVat;
 $('fInvoiceDate').value = localDateValue();
